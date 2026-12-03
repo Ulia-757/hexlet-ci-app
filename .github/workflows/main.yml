@@ -7,13 +7,13 @@ on:
   workflow_dispatch:
 jobs:
   steps:
-  - uses: actions/checkout@v7
-  - uses: jdx/mise-action@v5
-  - run: mise run setup
-  - parallel:
-      - name: Lint
-        run: mise run lint
-      - name: Test
-        run: mise run test
-  - name: Checks completed
-    run: echo 'Both checks passed'
+    - uses: actions/checkout@v7
+    - uses: jdx/mise-action@v5
+    - run: mise run setup
+    - parallel:
+        - name: Lint
+          run: mise run lint
+        - name: Test
+          run: mise run test
+    - name: Checks completed
+      run: echo 'Both checks passed'
