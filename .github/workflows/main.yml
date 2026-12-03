@@ -6,31 +6,14 @@ on:
     branches: [main]
   workflow_dispatch:
 jobs:
-  lint:
-    runs-on: ubuntu-26.04
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7.0.1
-      - name: Setup mise
-        uses: jdx/mise-action@v2.4.4
-      - name: Setup
-        run: mise run setup
+  steps:
+  - uses: actions/checkout@v7
+  - uses: jdx/mise-action@v5
+  - run: mise run setup
+  - parallel:
       - name: Lint
         run: mise run lint
-  test:
-    runs-on: ubuntu-26.04
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7.0.1
-      - name: Setup mise
-        uses: jdx/mise-action@v2.4.4
-      - name: Setup
-        run: mise run setup
       - name: Test
         run: mise run test
-  verify:
-    name: CI result
-    needs: [lint, test]
-    runs-on: ubuntu-26.04
-    steps:
-      - run: echo "All checks passed"
+  - name: Checks completed
+    run: echo 'Both checks passed'
