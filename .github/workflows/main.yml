@@ -24,6 +24,12 @@ jobs:
       - name: Manual run information
         if: ${{ github.event_name == 'workflow_dispatch' }}
         run: echo 'This step was requested manually'
+      - name: Show run information
+        env:
+          LABEL: ${{ vars.CI_LABEL || 'training' }}
+          EVENT_NAME: ${{ github.event_name }}
+          WORKFLOW_NAME: ${{ github.workflow }}
+        run: printf '%s\n' "$LABEL" "$EVENT_NAME" "$WORKFLOW_NAME"
       - name: Checkout
         uses: actions/checkout@v7.0.1
       - name: Setup mise
@@ -38,6 +44,9 @@ jobs:
         run: mise run lint
       - name: Wait for tests
         wait: tests
+      - name: Explain failure
+        if: ${{ failure() }}
+        run: echo 'A check failed. Open the first failed step and inspect its log.'
       - name: Checks completed
         run: echo 'Both checks passed'
 
